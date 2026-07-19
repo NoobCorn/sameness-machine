@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Are You a Sameness Machine?</title>
+
+<style>
+    /* ---------- Base ---------- */
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f7f7f5;
+        color: #222;
+        line-height: 1.5;
+    }
+
+    .container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    h2 {
+        margin-top: 30px;
+    }
+
+    .intro {
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    /* ---------- Choice cards ---------- */
+    .choice-area {
+        display: flex;
+        gap: 16px;
+        margin: 25px 0;
+    }
+
+    button {
+        flex: 1;
+        min-height: 100px;
+        border: 2px solid #ddd;
+        border-radius: 14px;
+        background: white;
+        padding: 18px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        border-color: #777;
+    }
+
+    button:disabled {
+        cursor: default;
+        opacity: 0.6;
+    }
+
+    .progress {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    /* ---------- Results ---------- */
+    .result {
+        display: none;
+        background: white;
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid #ddd;
+    }
+
+    .notice {
+        margin-top: 20px;
+        padding: 16px;
+        background: #fafafa;
+        border-left: 4px solid #888;
+    }
+
+    .small {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    @media (max-width: 600px) {
+        .choice-area {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Are You a Sameness Machine?</h1>
+
+    <p class="intro">
+        You will make 20 quick choices. Each pair has one option designed to feel
+        familiar and one designed to feel fresh. Pick the one you prefer.
+    </p>
+
+    <p class="progress" id="progress">
+        Choice 1 of 20
+    </p>
+
+    <div class="choice-area">
+        <button id="leftChoice"></button>
+        <button id="rightChoice"></button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>Your pattern</h2>
+
+        <p id="score"></p>
+
+        <p id="reflection"></p>
+
+        <div class="notice">
+            <strong>What to notice</strong>
+            <p>
+                You just created a small record of your own preferences.
+                The experiment tracked whether your choices matched the option
+                designed to be more familiar.
+            </p>
+        </div>
+
+        <div class="notice">
+            <strong>Honesty check</strong>
+            <p class="small">
+                This prototype only measured your choices in these 20 invented
+                examples. It does not prove that you always prefer familiarity,
+                that familiarity is bad, or that real-world preferences work
+                exactly this way. Treat the result as a curiosity, not a diagnosis.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+const choices = [
+    ["A superhero movie with a mysterious new villain", "A superhero movie where the hero saves the city again"],
+    ["A breakfast cereal shaped like tiny planets", "A classic cereal with a familiar mascot"],
+    ["A story beginning with: 'The moon sent a letter today.'", "A story beginning with: 'It was a normal Monday morning.'"],
+    ["A restaurant that serves invisible desserts", "A restaurant with your favorite classic dishes"],
+    ["A slogan: 'Tomorrow tastes different.'", "A slogan: 'The best things never change.'"],
+    ["A phone with a strange new shape", "A phone that looks exactly like today's phones"],
+    ["A song using unusual instruments", "A song with the style you already know"],
+    ["A game where the rules change each round", "A game with familiar winning strategies"],
+    ["A city built inside a giant tree", "A city with normal skyscrapers"],
+    ["A book about a detective solving impossible mysteries", "A book about a detective solving another familiar case"],
+    ["A robot that tells jokes badly", "A robot that acts exactly how you expect"],
+    ["A poster with a surprising message", "A poster with a traditional slogan"],
+    ["A cookie with a completely new flavor", "A cookie that tastes like your favorite cookie"],
+    ["A vacation on a floating island", "A vacation at a place everyone recommends"],
+    ["A clothing design inspired by insects", "A clothing design following current trends"],
+    ["A cartoon with strange creatures", "A cartoon with familiar characters"],
+    ["A school club about impossible inventions", "A school club about common hobbies"],
+    ["A news headline from a future world", "A news headline about today's events"],
+    ["A puzzle with a weird solution", "A puzzle using a method you already know"],
+    ["A slogan: 'Imagine what nobody picked.'", "A slogan: 'Choose what everyone loves.'"]
+];
+
+let current = 0;
+let familiarChosen = 0;
+
+const leftButton = document.getElementById("leftChoice");
+const rightButton = document.getElementById("rightChoice");
+const progress = document.getElementById("progress");
+const result = document.getElementById("result");
+
+let currentPair = [];
+
+function loadChoice() {
+    currentPair = choices[current];
+
+    // Randomly place familiar option on either side
+    if (Math.random() < 0.5) {
+        leftButton.textContent = currentPair[0];
+        rightButton.textContent = currentPair[1];
+
+        leftButton.dataset.familiar = "false";
+        rightButton.dataset.familiar = "true";
+    } else {
+        leftButton.textContent = currentPair[1];
+        rightButton.textContent = currentPair[0];
+
+        leftButton.dataset.familiar = "true";
+        rightButton.dataset.familiar = "false";
+    }
+
+    progress.textContent = `Choice ${current + 1} of ${choices.length}`;
+}
+
+function choose(event) {
+    if (event.target.dataset.familiar === "true") {
+        familiarChosen++;
+    }
+
+    current++;
+
+    if (current < choices.length) {
+        loadChoice();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    leftButton.style.display = "none";
+    rightButton.style.display = "none";
+    progress.style.display = "none";
+    result.style.display = "block";
+
+    const percentage = Math.round(
+        (familiarChosen / choices.length) * 100
+    );
+
+    document.getElementById("score").textContent =
+        `You chose the familiar option ${familiarChosen} out of ${choices.length} times (${percentage}%).`;
+
+    let sentence;
+
+    if (percentage >= 70) {
+        sentence = "Your choices leaned strongly toward what already felt known.";
+    } else if (percentage >= 40) {
+        sentence = "Your choices were a mix of comfort and curiosity.";
+    } else {
+        sentence = "Your choices leaned toward exploring unfamiliar options.";
+    }
+
+    document.getElementById("reflection").textContent = sentence;
+}
+
+leftButton.addEventListener("click", choose);
+rightButton.addEventListener("click", choose);
+
+loadChoice();
+
+</script>
+
+</body>
+</html>
