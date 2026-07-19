@@ -7,95 +7,68 @@
 <title>Are You a Sameness Machine?</title>
 
 <style>
-    /* ---------- Base ---------- */
-    body {
-        margin: 0;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #f7f7f5;
-        color: #222;
-        line-height: 1.5;
-    }
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f7f7f5;
+    color: #222;
+}
 
-    .container {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 32px 20px;
-    }
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px 20px;
+}
 
-    h1 {
-        font-size: 2rem;
-        margin-bottom: 8px;
-    }
+h1 {
+    margin-bottom: 8px;
+}
 
-    h2 {
-        margin-top: 30px;
-    }
+.intro {
+    color: #555;
+}
 
-    .intro {
-        color: #555;
-        margin-bottom: 25px;
-    }
+.choice-area {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+}
 
-    /* ---------- Choice cards ---------- */
-    .choice-area {
-        display: flex;
-        gap: 16px;
-        margin: 25px 0;
-    }
+button {
+    flex: 1;
+    min-height: 110px;
+    padding: 15px;
+    border-radius: 14px;
+    border: 2px solid #ddd;
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+}
 
-    button {
-        flex: 1;
-        min-height: 100px;
-        border: 2px solid #ddd;
-        border-radius: 14px;
-        background: white;
-        padding: 18px;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: transform 0.15s, border-color 0.15s;
-    }
+button:hover {
+    border-color: #555;
+}
 
-    button:hover {
-        transform: translateY(-3px);
-        border-color: #777;
-    }
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid #ddd;
+    display: none;
+}
 
-    button:disabled {
-        cursor: default;
-        opacity: 0.6;
-    }
+.note {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fafafa;
+    border-left: 4px solid #888;
+}
 
-    .progress {
-        color: #666;
-        font-size: 0.9rem;
-    }
+.small {
+    color: #666;
+    font-size: .9rem;
+}
 
-    /* ---------- Results ---------- */
-    .result {
-        display: none;
-        background: white;
-        padding: 24px;
-        border-radius: 16px;
-        border: 1px solid #ddd;
-    }
-
-    .notice {
-        margin-top: 20px;
-        padding: 16px;
-        background: #fafafa;
-        border-left: 4px solid #888;
-    }
-
-    .small {
-        font-size: 0.9rem;
-        color: #666;
-    }
-
-    @media (max-width: 600px) {
-        .choice-area {
-            flex-direction: column;
-        }
-    }
 </style>
 </head>
 
@@ -103,152 +76,153 @@
 
 <div class="container">
 
-    <h1>Are You a Sameness Machine?</h1>
+<h1>Are You a Sameness Machine?</h1>
 
-    <p class="intro">
-        You will make 20 quick choices. Each pair has one option designed to feel
-        familiar and one designed to feel fresh. Pick the one you prefer.
-    </p>
+<p class="intro">
+Choose quickly. Each pair contains something familiar and something unfamiliar.
+Which one pulls you in?
+</p>
 
-    <p class="progress" id="progress">
-        Choice 1 of 20
-    </p>
+<p id="progress"></p>
 
-    <div class="choice-area">
-        <button id="leftChoice"></button>
-        <button id="rightChoice"></button>
-    </div>
+<div class="choice-area">
+<button id="a"></button>
+<button id="b"></button>
+</div>
 
-    <div class="result" id="result">
-        <h2>Your pattern</h2>
+<div class="card" id="result">
 
-        <p id="score"></p>
+<h2>Your pattern</h2>
 
-        <p id="reflection"></p>
+<p id="score"></p>
 
-        <div class="notice">
-            <strong>What to notice</strong>
-            <p>
-                You just created a small record of your own preferences.
-                The experiment tracked whether your choices matched the option
-                designed to be more familiar.
-            </p>
-        </div>
+<p id="analysis"></p>
 
-        <div class="notice">
-            <strong>Honesty check</strong>
-            <p class="small">
-                This prototype only measured your choices in these 20 invented
-                examples. It does not prove that you always prefer familiarity,
-                that familiarity is bad, or that real-world preferences work
-                exactly this way. Treat the result as a curiosity, not a diagnosis.
-            </p>
-        </div>
-    </div>
+<div class="note">
+<strong>What to notice</strong>
+<p>
+Your choices created a small preference pattern. The experiment looked at
+whether you tended to reward options designed to feel familiar or options
+designed to feel new.
+</p>
+</div>
+
+<div class="note">
+<strong>Honesty check</strong>
+<p class="small">
+This only describes your behavior in this short game. It does not measure your
+personality, creativity, intelligence, or all your preferences. People may
+choose differently depending on context, mood, and the examples shown.
+</p>
+</div>
 
 </div>
 
+</div>
 
 <script>
 
-const choices = [
-    ["A superhero movie with a mysterious new villain", "A superhero movie where the hero saves the city again"],
-    ["A breakfast cereal shaped like tiny planets", "A classic cereal with a familiar mascot"],
-    ["A story beginning with: 'The moon sent a letter today.'", "A story beginning with: 'It was a normal Monday morning.'"],
-    ["A restaurant that serves invisible desserts", "A restaurant with your favorite classic dishes"],
-    ["A slogan: 'Tomorrow tastes different.'", "A slogan: 'The best things never change.'"],
-    ["A phone with a strange new shape", "A phone that looks exactly like today's phones"],
-    ["A song using unusual instruments", "A song with the style you already know"],
-    ["A game where the rules change each round", "A game with familiar winning strategies"],
-    ["A city built inside a giant tree", "A city with normal skyscrapers"],
-    ["A book about a detective solving impossible mysteries", "A book about a detective solving another familiar case"],
-    ["A robot that tells jokes badly", "A robot that acts exactly how you expect"],
-    ["A poster with a surprising message", "A poster with a traditional slogan"],
-    ["A cookie with a completely new flavor", "A cookie that tastes like your favorite cookie"],
-    ["A vacation on a floating island", "A vacation at a place everyone recommends"],
-    ["A clothing design inspired by insects", "A clothing design following current trends"],
-    ["A cartoon with strange creatures", "A cartoon with familiar characters"],
-    ["A school club about impossible inventions", "A school club about common hobbies"],
-    ["A news headline from a future world", "A news headline about today's events"],
-    ["A puzzle with a weird solution", "A puzzle using a method you already know"],
-    ["A slogan: 'Imagine what nobody picked.'", "A slogan: 'Choose what everyone loves.'"]
+const pairs = [
+["A normal superhero sequel", "A superhero story told from a villain's perspective"],
+["A classic pizza flavor", "A pizza topped with unexpected ingredients"],
+["A normal school club", "A club for impossible inventions"],
+["A familiar song style", "A completely new music style"],
+["A regular city", "A city built underwater"],
+["A traditional book ending", "A strange unexpected ending"],
+["A phone that looks like today's phones", "A phone with a new shape"],
+["A normal vacation spot", "A trip to an unknown place"],
+["A predictable joke", "A weird experimental joke"],
+["A normal game strategy", "A risky new strategy"],
+["A familiar logo design", "A strange new symbol"],
+["A common story opening", "A story beginning with something impossible"],
+["A regular restaurant", "A restaurant with unusual food"],
+["A normal invention", "An invention nobody has tried"],
+["A common fashion style", "A completely different style"],
+["A normal classroom", "A futuristic classroom"],
+["A familiar puzzle method", "A new way to solve it"],
+["A popular movie idea", "A strange movie concept"],
+["A usual advertisement", "An unusual advertisement"],
+["A safe choice", "A surprising choice"]
 ];
 
-let current = 0;
-let familiarChosen = 0;
+let index = 0;
+let familiar = 0;
 
-const leftButton = document.getElementById("leftChoice");
-const rightButton = document.getElementById("rightChoice");
+const left = document.getElementById("a");
+const right = document.getElementById("b");
 const progress = document.getElementById("progress");
-const result = document.getElementById("result");
 
-let currentPair = [];
+function showPair() {
+    let pair = pairs[index];
 
-function loadChoice() {
-    currentPair = choices[current];
-
-    // Randomly place familiar option on either side
-    if (Math.random() < 0.5) {
-        leftButton.textContent = currentPair[0];
-        rightButton.textContent = currentPair[1];
-
-        leftButton.dataset.familiar = "false";
-        rightButton.dataset.familiar = "true";
+    if (Math.random() < .5) {
+        left.textContent = pair[0];
+        right.textContent = pair[1];
+        left.dataset.familiar = "true";
+        right.dataset.familiar = "false";
     } else {
-        leftButton.textContent = currentPair[1];
-        rightButton.textContent = currentPair[0];
-
-        leftButton.dataset.familiar = "true";
-        rightButton.dataset.familiar = "false";
+        left.textContent = pair[1];
+        right.textContent = pair[0];
+        left.dataset.familiar = "false";
+        right.dataset.familiar = "true";
     }
 
-    progress.textContent = `Choice ${current + 1} of ${choices.length}`;
+    progress.textContent = `Choice ${index + 1} of ${pairs.length}`;
 }
 
-function choose(event) {
-    if (event.target.dataset.familiar === "true") {
-        familiarChosen++;
+function choose(e) {
+
+    if (e.target.dataset.familiar === "true") {
+        familiar++;
     }
 
-    current++;
+    index++;
 
-    if (current < choices.length) {
-        loadChoice();
+    if (index < pairs.length) {
+        showPair();
     } else {
-        showResults();
+        finish();
     }
 }
 
-function showResults() {
-    leftButton.style.display = "none";
-    rightButton.style.display = "none";
+function finish() {
+
+    left.style.display = "none";
+    right.style.display = "none";
     progress.style.display = "none";
-    result.style.display = "block";
 
-    const percentage = Math.round(
-        (familiarChosen / choices.length) * 100
-    );
+    document.getElementById("result").style.display = "block";
+
+    let percent = Math.round((familiar / pairs.length) * 100);
 
     document.getElementById("score").textContent =
-        `You chose the familiar option ${familiarChosen} out of ${choices.length} times (${percentage}%).`;
+        `You chose the familiar option ${familiar} out of ${pairs.length} times (${percent}%).`;
 
-    let sentence;
+    let analysis;
 
-    if (percentage >= 70) {
-        sentence = "Your choices leaned strongly toward what already felt known.";
-    } else if (percentage >= 40) {
-        sentence = "Your choices were a mix of comfort and curiosity.";
-    } else {
-        sentence = "Your choices leaned toward exploring unfamiliar options.";
+    if (percent >= 70) {
+        analysis =
+        "In this experiment, you often rewarded familiarity. " +
+        "You may have been prioritizing comfort, recognition, or reliability when choices felt uncertain.";
+    } 
+    else if (percent >= 40) {
+        analysis =
+        "Your choices showed a balance between the known and the unknown. " +
+        "You appeared willing to explore while still using familiarity as a guide.";
+    } 
+    else {
+        analysis =
+        "Your choices often favored the unfamiliar options. " +
+        "In this experiment, curiosity and surprise seemed to outweigh the comfort of recognition.";
     }
-
-    document.getElementById("reflection").textContent = sentence;
+    
+    document.getElementById("analysis").textContent = analysis;
 }
 
-leftButton.addEventListener("click", choose);
-rightButton.addEventListener("click", choose);
+left.onclick = choose;
+right.onclick = choose;
 
-loadChoice();
+showPair();
 
 </script>
 
